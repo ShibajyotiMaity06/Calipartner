@@ -137,8 +137,9 @@ function comingSoonModal() {
 </div>`;
 }
 
-function layout({ file, title, desc, body, schema = null, ogType = "website" }) {
+function layout({ file, title, desc, body, schema = null, ogType = "website", noindex = false, extraHead = "" }) {
   const canonicalUrl = `${SITE.domain}/${file === "index.html" ? "" : file}`;
+  const robotsMeta = noindex ? "noindex, follow" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1";
   const nav = NAV.map(([f, l]) => `<a href="${f}"${f === file ? ' aria-current="page"' : ""}>${l}</a>`).join("");
   return `<!DOCTYPE html>
 <html lang="en">
@@ -149,10 +150,8 @@ function layout({ file, title, desc, body, schema = null, ogType = "website" }) 
 <meta name="description" content="${desc}">
 <meta name="author" content="CaliPartner">
 ${SITE.googleVerification ? `<meta name="google-site-verification" content="${SITE.googleVerification}">\n` : ""}${SITE.bingVerification ? `<meta name="msvalidate.01" content="${SITE.bingVerification}">\n` : ""}<meta name="theme-color" content="#0E0B08">
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-<meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-<meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-<link rel="canonical" href="${canonicalUrl}">
+<meta name="robots" content="${robotsMeta}">
+${noindex ? "" : `<meta name="googlebot" content="${robotsMeta}">\n<meta name="bingbot" content="${robotsMeta}">\n`}<link rel="canonical" href="${canonicalUrl}">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${desc}">
 <meta property="og:type" content="${ogType}">
@@ -166,7 +165,7 @@ ${SITE.googleVerification ? `<meta name="google-site-verification" content="${SI
 <meta name="twitter:title" content="${title}">
 <meta name="twitter:description" content="${desc}">
 <meta name="twitter:image" content="${SITE.domain}/assets/favicon.svg">
-${schema ? `<script type="application/ld+json">\n${JSON.stringify(schema, null, 2)}\n</script>` : ""}
+${schema ? `<script type="application/ld+json">\n${JSON.stringify(schema, null, 2)}\n</script>` : ""}${extraHead}
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -414,6 +413,7 @@ pages["index.html"] = layout({
   file: "index.html",
   title: "CaliPartner: Calorie, Workout & Habit Tracker You Share with a Partner",
   desc: "CaliPartner is the accountability fitness app built for two. Pair up in a private room, track food, water, steps and workouts side by side, and stay consistent together.",
+  extraHead: `\n<script>(function(){var q=new URLSearchParams(location.search),f=new URLSearchParams(location.hash.slice(1));if(q.has("code")||q.has("error")||f.has("access_token")||f.has("error")){location.replace("${SITE.appUrl}/launch"+location.search+location.hash);}})();</script>`,
   schema: {
     "@context": "https://schema.org",
     "@graph": [
@@ -1248,10 +1248,45 @@ for (const [file, p] of Object.entries(legal.pages(SITE))) {
   });
 }
 
+// 404 Page (for Cloudflare Pages custom 404 handling)
+pages["404.html"] = layout({
+  file: "404.html",
+  title: "Page Not Found | CaliPartner",
+  desc: "This page could not be found. Explore CaliPartner features, pricing, guides, or open the web app.",
+  noindex: true,
+  body: `${pageHead("This page isn’t here.", "The link may have moved or expired. Jump back into CaliPartner below.")}
+<section class="section tight"><div class="wrap" style="display:flex;gap:12px;flex-wrap:wrap">
+  <a class="btn btn-primary" href="index.html">Back to Home</a>
+  <a class="btn btn-ghost" href="features.html">Explore Features</a>
+  <a class="btn btn-ghost" href="pricing.html">View Pricing</a>
+  <a class="btn btn-ghost" href="blog.html">Read Guides</a>
+  <a class="btn btn-ghost" href="${SITE.appUrl}" target="_blank" rel="noopener noreferrer">Open Web App &rarr;</a>
+</div></section>`,
+});
+
 // Write out all pages
 for (const [f, html] of Object.entries(pages)) {
   fs.writeFileSync(path.join(__dirname, f), html);
 }
+
+// Write Cloudflare Pages _headers and _redirects
+const cfHeaders = `/*
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Strict-Transport-Security: max-age=31536000
+`;
+fs.writeFileSync(path.join(__dirname, "_headers"), cfHeaders);
+
+const cfRedirects = `https://calipartner.site/* https://www.calipartner.site/:splat 301
+/support /contact.html 301
+/download / 302
+/launch ${SITE.appUrl}/launch 302
+/auth/* ${SITE.appUrl}/auth/:splat 302
+/invite/* ${SITE.appUrl}/invite/:splat 302
+/referral/* ${SITE.appUrl}/referral/:splat 302
+`;
+fs.writeFileSync(path.join(__dirname, "_redirects"), cfRedirects);
 
 // Write favicon
 fs.mkdirSync(path.join(__dirname, "assets"), { recursive: true });
@@ -1265,7 +1300,9 @@ INDEXNOW_KEYS.forEach((key) => {
 
 // Generate sitemap & robots.txt with search-engine & AI crawler optimization
 const today = new Date().toISOString().split("T")[0];
-const sitemapEntries = Object.keys(pages).map((f) => {
+const sitemapEntries = Object.keys(pages)
+  .filter((f) => f !== "404.html")
+  .map((f) => {
   const loc = `${SITE.domain}/${f === "index.html" ? "" : f}`;
   let priority = "0.5";
   let changefreq = "monthly";

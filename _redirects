@@ -1,0 +1,7 @@
+https://calipartner.site/* https://www.calipartner.site/:splat 301
+/support /contact.html 301
+/download / 302
+/launch https://app.calipartner.site/launch 302
+/auth/* https://app.calipartner.site/auth/:splat 302
+/invite/* https://app.calipartner.site/invite/:splat 302
+/referral/* https://app.calipartner.site/referral/:splat 302
