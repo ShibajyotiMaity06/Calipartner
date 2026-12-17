@@ -33,11 +33,19 @@
       "@type": "SoftwareApplication",
       "@id": "https://www.calipartner.site/#software",
       "name": "CaliPartner",
+      "alternateName": "CaliPartner App",
       "url": "https://www.calipartner.site/",
       "downloadUrl": "https://app.calipartner.site",
       "applicationCategory": "HealthApplication",
+      "applicationSubCategory": "Calorie Counter, Workout Log & Social Accountability Tracker",
       "operatingSystem": "Web, Android, iOS",
-      "description": "A social calorie, workout, and habit tracker built for accountability partners, friend squads, and couples.",
+      "softwareRequirements": "Modern web browser (live now); Android and iOS native apps coming soon",
+      "description": "CaliPartner is a social calorie, macro, workout, and habit tracker built for accountability partners, couples, friend squads, and coaches. Unlike solo trackers such as MyFitnessPal that isolate users with guilt-inducing red numbers, CaliPartner pairs a 70,000+ IFCT Indian & global food database with free 1-on-1 accountability rooms, Host-Pays squad rooms (unlimited members), goal-relative percentage progress rings (so cutting and bulking partners share one screen), monthly workout calendar tracking, and optional Pro AI meal scans, AI Coach chats, AI body avatars, and progress photo journeys.",
+      "audience": {
+        "@type": "PeopleAudience",
+        "suggestedMinAge": 18,
+        "audienceType": "Gym partners, couples, friend groups, fitness trainers, and individuals tracking Indian or global nutrition"
+      },
       "image": "https://www.calipartner.site/assets/favicon.svg",
       "screenshot": "https://www.calipartner.site/assets/favicon.svg",
       "author": {
@@ -51,9 +59,10 @@
         "url": "https://www.calipartner.site/"
       },
       "featureList": [
-        "1-on-1 private partner accountability rooms",
-        "Squad rooms with unlimited members",
+        "1-on-1 private partner accountability rooms (free forever)",
+        "Squad rooms with unlimited members on Pro (Host Pays — invited friends join free)",
         "70,000+ Indian food database (IFCT) & barcode scanner",
+        "Goal-relative percentage progress rings (cutting and bulking side by side)",
         "Workout logging with 300+ exercise library and monthly calendar training history",
         "AI Coach chats and AI meal photo recognition with flexible monthly pool",
         "Own Avatar AI body generation matching wardrobe layers",
@@ -122,6 +131,75 @@
       "publisher": {
         "@id": "https://www.calipartner.site/#organization"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is CaliPartner free to use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Downloading and using CaliPartner for solo tracking (food diary, water, steps, workout logs, weight trends, and habit streaks) is completely free forever. You also get 1 free hosted room for you and an accountability partner (up to 2 people) at zero cost."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are taxes included in Pro pricing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! All prices (₹2,499 for 1 year, ₹1,599 for 6 months, ₹899 for 3 months / $49.99, $32.99, $18.99) are fully tax-inclusive. We bear the applicable taxes, so you pay strictly the listed price with zero checkout surcharges."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does Pro not have a free trial?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "CaliPartner Pro provides immediate high-compute GPU features like your custom AI body avatar generation, vision food scans, and continuous Claude Haiku coaching. Because these incur real immediate compute costs, Pro is billed immediately upon confirmation with a 7-day web refund window for accidental charges."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do both of us need to pay for a room?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No! CaliPartner uses a Host Pays model. The room creator's Pro tier covers the entire room. If you subscribe to Pro, all your invited partners or friends join and participate completely free with unlimited members."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if a room host cancels or their plan lapses?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The room enters a protected 30-day grace period. Streaks, routines, workouts, and chat history are never lost. Any room member can sponsor the room by upgrading their own plan to reactivate it immediately."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do monthly AI allowances work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pro users receive flexible monthly pools for AI Coach chats and AI meal scans. Quotas are pooled monthly rather than resetting every 24 hours, meaning you can flexibly use your scans and chats during weekend meal preps or heavy cooking days without hitting daily blockers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are Dynamic Growth Checks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nutrition isn't one-size-fits-all, and calorie needs change as you lose weight or build muscle. Free users can recalculate targets on demand from settings, while Pro users receive active weekly adjustments from their AI Coach. Strict safety floors (1,200 kcal women, 1,500 kcal men) are always preserved."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use CaliPartner on the web?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! Our full web application is live at app.calipartner.site. You can sign in and start tracking immediately from any browser on phone, tablet, or laptop."
+          }
+        }
+      ]
     }
   ]
 }
@@ -483,6 +561,9 @@
       <div><h4>Product</h4><ul>
         <li><a href="features.html">Features &amp; Specs</a></li>
         <li><a href="pricing.html">Plans &amp; Pricing</a></li>
+        <li><a href="calorie-tracker.html">Calorie Tracker</a></li>
+        <li><a href="fitness-with-friends.html">Fitness with Friends</a></li>
+        <li><a href="couple-fitness-tracker.html">Couple Fitness Tracker</a></li>
         <li><a href="blog.html">Blog &amp; Guides</a></li>
         <li><a href="https://app.calipartner.site" target="_blank" rel="noopener noreferrer">Launch Web App</a></li>
         <li><a href="index.html#faq">Frequently Asked Questions</a></li>

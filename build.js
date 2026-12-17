@@ -199,6 +199,9 @@ ${body}
       <div><h4>Product</h4><ul>
         <li><a href="features.html">Features &amp; Specs</a></li>
         <li><a href="pricing.html">Plans &amp; Pricing</a></li>
+        <li><a href="calorie-tracker.html">Calorie Tracker</a></li>
+        <li><a href="fitness-with-friends.html">Fitness with Friends</a></li>
+        <li><a href="couple-fitness-tracker.html">Couple Fitness Tracker</a></li>
         <li><a href="blog.html">Blog &amp; Guides</a></li>
         <li><a href="${SITE.appUrl}" target="_blank" rel="noopener noreferrer">Launch Web App</a></li>
         <li><a href="index.html#faq">Frequently Asked Questions</a></li>
@@ -340,11 +343,19 @@ const softwareApplicationSchema = {
   "@type": "SoftwareApplication",
   "@id": `${SITE.domain}/#software`,
   name: "CaliPartner",
+  alternateName: "CaliPartner App",
   url: `${SITE.domain}/`,
   downloadUrl: SITE.appUrl,
   applicationCategory: "HealthApplication",
+  applicationSubCategory: "Calorie Counter, Workout Log & Social Accountability Tracker",
   operatingSystem: "Web, Android, iOS",
-  description: "A social calorie, workout, and habit tracker built for accountability partners, friend squads, and couples.",
+  softwareRequirements: "Modern web browser (live now); Android and iOS native apps coming soon",
+  description: "CaliPartner is a social calorie, macro, workout, and habit tracker built for accountability partners, couples, friend squads, and coaches. Unlike solo trackers such as MyFitnessPal that isolate users with guilt-inducing red numbers, CaliPartner pairs a 70,000+ IFCT Indian & global food database with free 1-on-1 accountability rooms, Host-Pays squad rooms (unlimited members), goal-relative percentage progress rings (so cutting and bulking partners share one screen), monthly workout calendar tracking, and optional Pro AI meal scans, AI Coach chats, AI body avatars, and progress photo journeys.",
+  audience: {
+    "@type": "PeopleAudience",
+    suggestedMinAge: 18,
+    audienceType: "Gym partners, couples, friend groups, fitness trainers, and individuals tracking Indian or global nutrition",
+  },
   image: `${SITE.domain}/assets/favicon.svg`,
   screenshot: `${SITE.domain}/assets/favicon.svg`,
   author: {
@@ -358,9 +369,10 @@ const softwareApplicationSchema = {
     url: `${SITE.domain}/`,
   },
   featureList: [
-    "1-on-1 private partner accountability rooms",
-    "Squad rooms with unlimited members",
+    "1-on-1 private partner accountability rooms (free forever)",
+    "Squad rooms with unlimited members on Pro (Host Pays — invited friends join free)",
     "70,000+ Indian food database (IFCT) & barcode scanner",
+    "Goal-relative percentage progress rings (cutting and bulking side by side)",
     "Workout logging with 300+ exercise library and monthly calendar training history",
     "AI Coach chats and AI meal photo recognition with flexible monthly pool",
     "Own Avatar AI body generation matching wardrobe layers",
@@ -405,6 +417,31 @@ const softwareApplicationSchema = {
   ],
 };
 
+function makeFaqSchema(items) {
+  return {
+    "@type": "FAQPage",
+    mainEntity: items.map(([q, a]) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: a,
+      },
+    })),
+  };
+}
+
+const homeFaqs = [
+  ["Is CaliPartner free to use?", "Yes. Downloading and using CaliPartner for solo tracking (food diary, water, steps, workout logs, weight trends, and habit streaks) is completely free forever. You also get 1 free hosted room for you and an accountability partner (up to 2 people) at zero cost."],
+  ["Are taxes included in Pro pricing?", "Yes! All prices (₹2,499 for 1 year, ₹1,599 for 6 months, ₹899 for 3 months / $49.99, $32.99, $18.99) are fully tax-inclusive. We bear the applicable taxes, so you pay strictly the listed price with zero checkout surcharges."],
+  ["Why does Pro not have a free trial?", "CaliPartner Pro provides immediate high-compute GPU features like your custom AI body avatar generation, vision food scans, and continuous Claude Haiku coaching. Because these incur real immediate compute costs, Pro is billed immediately upon confirmation with a 7-day web refund window for accidental charges."],
+  ["Do both of us need to pay for a room?", "No! CaliPartner uses a Host Pays model. The room creator's Pro tier covers the entire room. If you subscribe to Pro, all your invited partners or friends join and participate completely free with unlimited members."],
+  ["What happens if a room host cancels or their plan lapses?", "The room enters a protected 30-day grace period. Streaks, routines, workouts, and chat history are never lost. Any room member can sponsor the room by upgrading their own plan to reactivate it immediately."],
+  ["How do monthly AI allowances work?", "Pro users receive flexible monthly pools for AI Coach chats and AI meal scans. Quotas are pooled monthly rather than resetting every 24 hours, meaning you can flexibly use your scans and chats during weekend meal preps or heavy cooking days without hitting daily blockers."],
+  ["What are Dynamic Growth Checks?", "Nutrition isn't one-size-fits-all, and calorie needs change as you lose weight or build muscle. Free users can recalculate targets on demand from settings, while Pro users receive active weekly adjustments from their AI Coach. Strict safety floors (1,200 kcal women, 1,500 kcal men) are always preserved."],
+  ["Can I use CaliPartner on the web?", "Yes! Our full web application is live at app.calipartner.site. You can sign in and start tracking immediately from any browser on phone, tablet, or laptop."],
+];
+
 // ---------- Pages ----------
 const pages = {};
 
@@ -429,6 +466,7 @@ pages["index.html"] = layout({
           "@id": `${SITE.domain}/#organization`,
         },
       },
+      makeFaqSchema(homeFaqs),
     ],
   },
   body: `
@@ -1093,6 +1131,226 @@ pages["pricing.html"] = layout({
 ${cta}`,
 });
 
+// Dedicated Landing Page: /calorie-tracker
+const calorieTrackerFaqs = [
+  ["How does CaliPartner track Indian home-cooked meals accurately?", "CaliPartner puts the Indian Food Composition Tables (IFCT) and 70,000+ regional dishes first, letting you search dal, sabzi, roti, idli, poha, or paneer by standard katori, piece, or gram portions, save custom household recipes once, and re-log repeat meals in one tap."],
+  ["What makes CaliPartner different from MyFitnessPal?", "Unlike MyFitnessPal, which isolates solo users behind paywalled barcode scanners and harsh red over-target warnings, CaliPartner includes barcode scanning and Indian food search free, adds a free 1-on-1 accountability room, and measures progress as a percentage of your personal goal rather than punitive red numbers."],
+  ["Can I log meals using photos or plain text?", "Yes. On Pro, you can snap a food photo for AI multi-dish portion estimation or type natural language in Chat-to-Log (for example, '2 boiled eggs, brown toast, and masala chai') using flexible monthly pools rather than rigid daily caps."],
+  ["Is CaliPartner safe for daily calorie tracking?", "Yes. CaliPartner enforces hard calorie safety floors (1,200 kcal for women, 1,500 kcal for men) and caps target weekly weight-loss rates at 1% of body weight per week so nobody can gamify undereating."],
+];
+
+pages["calorie-tracker.html"] = layout({
+  file: "calorie-tracker.html",
+  title: "Calorie & Macro Tracking App for Indian & Global Meals | CaliPartner",
+  desc: "Track calories and macros for Indian home-cooked food and global meals without app shame. Compare CaliPartner with MyFitnessPal and start free.",
+  schema: {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${SITE.domain}/calorie-tracker.html#webpage`,
+        url: `${SITE.domain}/calorie-tracker.html`,
+        name: "Calorie & Macro Tracking App for Indian & Global Meals | CaliPartner",
+        description: "Track calories and macros for Indian home-cooked food and global meals without app shame.",
+        mainEntity: { "@id": `${SITE.domain}/#software` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "CaliPartner", item: `${SITE.domain}/` },
+          { "@type": "ListItem", position: 2, name: "Calorie Tracker", item: `${SITE.domain}/calorie-tracker.html` },
+        ],
+      },
+      makeFaqSchema(calorieTrackerFaqs),
+    ],
+  },
+  body: `${pageHead("A calorie tracker built for real kitchens, not spreadsheets.", "Log roti, dal, sabzi, restaurant meals, and packaged foods in seconds—without guilt-inducing red numbers or paywalled barcode scanners.")}
+
+<section class="section tight"><div class="wrap">
+  <div class="grid grid-2">
+    <div class="card">
+      <h3>70,000+ IFCT Indian &amp; Global Foods</h3>
+      <p class="muted" style="margin-top:8px">Search regional staples first with sensible katori, cup, spoon, and gram servings instead of digging through broken user-submitted duplicates.</p>
+    </div>
+    <div class="card">
+      <h3>Free Barcode Scanner &amp; My Meals</h3>
+      <p class="muted" style="margin-top:8px">Scan packaged groceries at no cost, build household recipes once, and re-log your go-to breakfast or tiffin in one tap.</p>
+    </div>
+    <div class="card">
+      <h3>AI Meal Scans &amp; Chat-to-Log (Pro)</h3>
+      <p class="muted" style="margin-top:8px">Snap a thali or dining-out plate for instant macro estimates, or type what you ate in plain language—powered by flexible monthly pools with no daily lockouts.</p>
+    </div>
+    <div class="card">
+      <h3>Adaptive Macro Recalculations</h3>
+      <p class="muted" style="margin-top:8px">Recalculate targets manually anytime on Free, or let the Pro AI Coach review 7-day rolling weight trends and adherence to prevent plateaus.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="section-head">
+    <h2>How CaliPartner differs from MyFitnessPal</h2>
+    <p class="lead" style="margin-top:14px">Legacy calorie counters treat nutrition as a lonely spreadsheet. CaliPartner combines fast nutrition logging with supportive partner accountability.</p>
+  </div>
+  <div class="compare-wrap">
+    <table class="compare">
+      <thead>
+        <tr><th>Capability</th><th>Traditional Solo Trackers (e.g. MyFitnessPal)</th><th class="y">CaliPartner</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Indian Home Food Database</strong></td><td>Inconsistent crowd-sourced entries</td><td class="y">IFCT Indian database prioritized across 70,000+ foods</td></tr>
+        <tr><td><strong>Barcode Scanning</strong></td><td>Often locked behind paid tiers</td><td class="y">Included Free forever</td></tr>
+        <tr><td><strong>Accountability Partner Room</strong></td><td>Solo diary only</td><td class="y">Free 1-on-1 partner room + Pro unlimited squads</td></tr>
+        <tr><td><strong>Design Psychology</strong></td><td>Harsh red numbers when slightly over target</td><td class="y">Calm Iris &amp; Teal percentage rings with zero shame</td></tr>
+        <tr><td><strong>Safety Guardrails</strong></td><td>Minimal enforcement</td><td class="y">Hard 1,200 / 1,500 kcal floors &amp; 1%/week rate caps</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:24px"><a class="btn btn-ghost" href="features.html">Explore full tracking specifications &rarr;</a> <a class="btn btn-primary" href="${SITE.appUrl}" target="_blank" rel="noopener noreferrer" style="margin-left:10px">Start Tracking Free &rarr;</a></p>
+</div></section>
+
+<section class="section tight"><div class="wrap">
+  <div class="section-head center"><h2>Calorie tracking questions</h2></div>
+  <div class="faq">
+    ${calorieTrackerFaqs.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("\n    ")}
+  </div>
+</div></section>
+${cta}`,
+});
+
+// Dedicated Landing Page: /fitness-with-friends
+const friendsFaqs = [
+  ["Do all of my friends have to pay to join a squad room?", "No. CaliPartner uses a Host Pays sponsorship model. When one person upgrades to Pro, they can create squad rooms with unlimited members and every invited friend joins and participates 100% free."],
+  ["How can friends with different fitness goals compare progress fairly?", "Raw calories never make a fair comparison—someone cutting at 1,650 kcal and someone bulking at 3,100 kcal have totally different targets. CaliPartner measures everyone by percentage of their own daily goal achieved."],
+  ["What can a friend group track together inside a room?", "Squads share daily ring progress, workout check-ins, monthly calendar training streaks, private room text chat, cheer nudges, photo/video form checks (Pro), synchronized focus timers, and 1, 7, or 30-day seasonal challenges."],
+  ["Is my exact body weight visible to the whole friend group?", "No. Weight numbers, individual food entries, and exact calorie counts remain private by default until you explicitly choose what each person or room can see."],
+];
+
+pages["fitness-with-friends.html"] = layout({
+  file: "fitness-with-friends.html",
+  title: "Fitness App for Friends & Workout Squads | CaliPartner",
+  desc: "Stay consistent with your gym buddies and friend group. Shared squad rooms, percent-based progress rings, challenges, and Host Pays pricing.",
+  schema: {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${SITE.domain}/fitness-with-friends.html#webpage`,
+        url: `${SITE.domain}/fitness-with-friends.html`,
+        name: "Fitness App for Friends & Workout Squads | CaliPartner",
+        description: "Stay consistent with your gym buddies and friend group using shared rooms and goal-relative progress.",
+        mainEntity: { "@id": `${SITE.domain}/#software` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "CaliPartner", item: `${SITE.domain}/` },
+          { "@type": "ListItem", position: 2, name: "Fitness with Friends", item: `${SITE.domain}/fitness-with-friends.html` },
+        ],
+      },
+      makeFaqSchema(friendsFaqs),
+    ],
+  },
+  body: `${pageHead("Fitness is easier with your squad.", "Replace messy WhatsApp check-in groups with a private room built for gym buddies, college roommates, and seasonal challenges.")}
+
+<section class="section tight"><div class="wrap">
+  ${rows([
+    ["Host Pays, Friends Join Free", "Only the room creator needs Pro to host unlimited squad members. Everyone invited by link, code, or @username joins 100% free—removing friction when rallying your group."],
+    ["Percent of Goal, Never Raw Numbers", "Whether one friend is prepping for a half marathon and another is lifting for hypertrophy, rings compare personal goal completion so everyone stays motivated."],
+    ["Private Room Chat & Cheer Nudges", "No public social feed, no strangers, no algorithm. Send workout completions, share meal or form-check photos (Pro), and nudge friends who haven't checked in yet."],
+    ["7-Day & 30-Day Group Challenges", "Launch structured Winter Arc, Summer Cut, or daily step sprints directly inside your room with a dedicated cohort leaderboard."],
+  ])}
+</div></section>
+
+<section class="section tight"><div class="wrap">
+  <div class="callout amber">
+    <strong>Try Free with Your Gym Partner First:</strong> Every CaliPartner Free account includes one 1-on-1 pair room (2 people) free forever with food logging, workout calendar view, and room text chat. Upgrade to Pro only when you want to expand to larger friend squads or unlock AI coaching.
+  </div>
+  <p style="margin-top:24px"><a class="btn btn-primary" href="${SITE.appUrl}" target="_blank" rel="noopener noreferrer">Create Your Squad Room &rarr;</a> <a class="btn btn-ghost" href="pricing.html" style="margin-left:10px">See Free vs Pro Plans</a></p>
+</div></section>
+
+<section class="section tight"><div class="wrap">
+  <div class="section-head center"><h2>Friend squad questions</h2></div>
+  <div class="faq">
+    ${friendsFaqs.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("\n    ")}
+  </div>
+</div></section>
+${cta}`,
+});
+
+// Dedicated Landing Page: /couple-fitness-tracker
+const coupleFaqs = [
+  ["Can two partners with totally different calorie goals use CaliPartner together?", "Yes. One partner can be in a 1,600 kcal fat-loss cut while the other is in a 2,900 kcal lean bulk. Your shared room compares progress strictly as a percentage of each person's own goal."],
+  ["Is the 1-on-1 couple room really free forever?", "Yes. Every Free account includes a full 1-on-1 accountability pair room for two people at zero cost, including food logging, workouts with monthly calendar history, water, steps, and private room text chat."],
+  ["How does CaliPartner keep couples tracking healthy and positive?", "CaliPartner uses calm Iris and Teal identity hues instead of green-for-winning/red-for-losing colors, keeps sensitive weight numbers private unless shared, and never rewards eating below safe calorie minimums."],
+  ["Can couples share recipes and home-cooked dinners?", "Yes. Save shared home-cooked dinners once under My Meals and both partners can log their individual portions without weighing ingredients twice."],
+];
+
+pages["couple-fitness-tracker.html"] = layout({
+  file: "couple-fitness-tracker.html",
+  title: "Couple Fitness & Calorie Tracker for Partners | CaliPartner",
+  desc: "Track meals, workouts, steps, and fasting together in a private 1-on-1 couple room. Built for supportive accountability without comparing raw calories.",
+  schema: {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${SITE.domain}/couple-fitness-tracker.html#webpage`,
+        url: `${SITE.domain}/couple-fitness-tracker.html`,
+        name: "Couple Fitness & Calorie Tracker for Partners | CaliPartner",
+        description: "Track meals, workouts, steps, and fasting together in a private 1-on-1 couple room.",
+        mainEntity: { "@id": `${SITE.domain}/#software` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "CaliPartner", item: `${SITE.domain}/` },
+          { "@type": "ListItem", position: 2, name: "Couple Fitness Tracker", item: `${SITE.domain}/couple-fitness-tracker.html` },
+        ],
+      },
+      makeFaqSchema(coupleFaqs),
+    ],
+  },
+  body: `${pageHead("One shared screen for the two of you.", "Stay consistent together as a couple—whether you are cooking dinner at home, walking 10,000 steps, or following completely different nutrition targets.")}
+
+<section class="section tight"><div class="wrap">
+  <div class="grid grid-2">
+    <div class="card">
+      <h3>Two Halves, One Seam</h3>
+      <p class="muted" style="margin-top:8px">See your daily progress in Iris on the left and your partner's in Teal on the right. Support each other's streaks without awkward comparisons.</p>
+    </div>
+    <div class="card">
+      <h3>Cut &amp; Bulk on the Same Screen</h3>
+      <p class="muted" style="margin-top:8px">One partner cutting at 1,550 kcal and one bulking at 3,000 kcal both reach 100% of their personal goals side by side.</p>
+    </div>
+    <div class="card">
+      <h3>Shared Dinners Without Double Work</h3>
+      <p class="muted" style="margin-top:8px">Save shared meals once, adjust individual servings, and pair Pro AI meal scans with natural-language logging when eating out together.</p>
+    </div>
+    <div class="card">
+      <h3>Private by Default</h3>
+      <p class="muted" style="margin-top:8px">Control whether your partner sees percentage rings only or meal and macro details—while keeping body weight private unless you choose to share it.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="section tight"><div class="wrap">
+  <div class="section-head">
+    <h2>Built for long-term relationship habits</h2>
+    <p class="lead" style="margin-top:14px">Pair up in seconds with an invite link or code, track workouts and fasting windows together, and keep each other consistent on busy weekdays.</p>
+  </div>
+  <p><a class="btn btn-primary" href="${SITE.appUrl}" target="_blank" rel="noopener noreferrer">Start Your Free Couple Room &rarr;</a> <a class="btn btn-ghost" href="blog-couples-fitness-boyfriend-girlfriend-guide.html" style="margin-left:10px">Read the Couples Guide</a></p>
+</div></section>
+
+<section class="section tight"><div class="wrap">
+  <div class="section-head center"><h2>Couples tracking questions</h2></div>
+  <div class="faq">
+    ${coupleFaqs.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("\n    ")}
+  </div>
+</div></section>
+${cta}`,
+});
+
 // About Page
 pages["about.html"] = layout({
   file: "about.html",
@@ -1310,7 +1568,13 @@ const sitemapEntries = Object.keys(pages)
   if (f === "index.html") {
     priority = "1.0";
     changefreq = "daily";
-  } else if (f === "features.html" || f === "pricing.html") {
+  } else if (
+    f === "features.html" ||
+    f === "pricing.html" ||
+    f === "calorie-tracker.html" ||
+    f === "fitness-with-friends.html" ||
+    f === "couple-fitness-tracker.html"
+  ) {
     priority = "0.9";
     changefreq = "daily";
   } else if (f === "blog.html") {
@@ -1333,7 +1597,7 @@ fs.writeFileSync(
 );
 
 const robotsTxt = `# CaliPartner Robots.txt
-# Explicit crawler permissions for AI search engines, Bing, Google, and standard spiders
+# Allow OpenAI Search, Bing, Google, and social previews while opting out of GPTBot training crawls
 
 User-agent: OAI-SearchBot
 Allow: /
@@ -1342,7 +1606,7 @@ User-agent: ChatGPT-User
 Allow: /
 
 User-agent: GPTBot
-Allow: /
+Disallow: /
 
 User-agent: Bingbot
 Allow: /

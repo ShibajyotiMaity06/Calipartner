@@ -1,5 +1,5 @@
 # CaliPartner Robots.txt
-# Explicit crawler permissions for AI search engines, Bing, Google, and standard spiders
+# Allow OpenAI Search, Bing, Google, and social previews while opting out of GPTBot training crawls
 
 User-agent: OAI-SearchBot
 Allow: /
@@ -8,7 +8,7 @@ User-agent: ChatGPT-User
 Allow: /
 
 User-agent: GPTBot
-Allow: /
+Disallow: /
 
 User-agent: Bingbot
 Allow: /
