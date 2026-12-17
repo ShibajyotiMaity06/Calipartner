@@ -392,27 +392,51 @@ const softwareApplicationSchema = {
     },
     {
       "@type": "Offer",
-      name: "Pro Annual Plan",
-      price: "2499",
+      name: "Pro Annual Plan (India)",
+      price: "999",
       priceCurrency: "INR",
       priceValidUntil: "2027-12-31",
-      description: "All-inclusive Pro membership with unlimited squad rooms, AI body avatars, transformation photo vault, AI Coach chats, and AI meal scans. All taxes inclusive.",
+      description: "All-inclusive Pro membership in India for 1 year (₹83/month equivalent) with unlimited squad rooms, AI body avatars, transformation photo vault, AI Coach chats, and AI meal scans. All taxes inclusive.",
     },
     {
       "@type": "Offer",
-      name: "Pro 6 Months",
-      price: "1599",
+      name: "Pro 6 Months (India)",
+      price: "699",
       priceCurrency: "INR",
       priceValidUntil: "2027-12-31",
-      description: "6 months of Pro membership with all premium squad, AI, and photo vault features. All taxes inclusive.",
+      description: "6 months of Pro membership in India (₹117/month equivalent) with all premium squad, AI, and photo vault features. All taxes inclusive.",
     },
     {
       "@type": "Offer",
-      name: "Pro 3 Months",
-      price: "899",
+      name: "Pro 3 Months (India)",
+      price: "449",
       priceCurrency: "INR",
       priceValidUntil: "2027-12-31",
-      description: "3 months of Pro membership with all premium squad, AI, and photo vault features. All taxes inclusive.",
+      description: "3 months of Pro membership in India (₹150/month equivalent) with all premium squad, AI, and photo vault features. All taxes inclusive.",
+    },
+    {
+      "@type": "Offer",
+      name: "Pro Annual Plan (International)",
+      price: "49.99",
+      priceCurrency: "USD",
+      priceValidUntil: "2027-12-31",
+      description: "All-inclusive Pro membership internationally for 1 year ($4.17/month equivalent) with all premium squad, AI, and photo vault features.",
+    },
+    {
+      "@type": "Offer",
+      name: "Pro 6 Months (International)",
+      price: "32.99",
+      priceCurrency: "USD",
+      priceValidUntil: "2027-12-31",
+      description: "6 months of Pro membership internationally ($5.50/month equivalent) with all premium squad, AI, and photo vault features.",
+    },
+    {
+      "@type": "Offer",
+      name: "Pro 3 Months (International)",
+      price: "18.99",
+      priceCurrency: "USD",
+      priceValidUntil: "2027-12-31",
+      description: "3 months of Pro membership internationally ($6.33/month equivalent) with all premium squad, AI, and photo vault features.",
     },
   ],
 };
@@ -433,7 +457,7 @@ function makeFaqSchema(items) {
 
 const homeFaqs = [
   ["Is CaliPartner free to use?", "Yes. Downloading and using CaliPartner for solo tracking (food diary, water, steps, workout logs, weight trends, and habit streaks) is completely free forever. You also get 1 free hosted room for you and an accountability partner (up to 2 people) at zero cost."],
-  ["Are taxes included in Pro pricing?", "Yes! All prices (₹2,499 for 1 year, ₹1,599 for 6 months, ₹899 for 3 months / $49.99, $32.99, $18.99) are fully tax-inclusive. We bear the applicable taxes, so you pay strictly the listed price with zero checkout surcharges."],
+  ["Are taxes included in Pro pricing?", "Yes! All prices (₹999 for 1 year, ₹699 for 6 months, ₹449 for 3 months in India / $49.99, $32.99, $18.99 internationally) are fully tax-inclusive. We bear the applicable taxes, so you pay strictly the listed price with zero checkout surcharges."],
   ["Why does Pro not have a free trial?", "CaliPartner Pro provides immediate high-compute GPU features like your custom AI body avatar generation, vision food scans, and continuous Claude Haiku coaching. Because these incur real immediate compute costs, Pro is billed immediately upon confirmation with a 7-day web refund window for accidental charges."],
   ["Do both of us need to pay for a room?", "No! CaliPartner uses a Host Pays model. The room creator's Pro tier covers the entire room. If you subscribe to Pro, all your invited partners or friends join and participate completely free with unlimited members."],
   ["What happens if a room host cancels or their plan lapses?", "The room enters a protected 30-day grace period. Streaks, routines, workouts, and chat history are never lost. Any room member can sponsor the room by upgrading their own plan to reactivate it immediately."],
@@ -499,10 +523,10 @@ pages["index.html"] = layout({
       <p class="big-quote">Most trackers are built for one person, so most people quit. <span class="hue-apricot">CaliPartner</span> is built for two.</p>
     </div>
     ${rows([
-      ["Companionship, not competition", "Everyone is measured against their own goal. A 1,600 kcal cut and a 3,100 kcal bulk can share the same screen and both feel supported."],
-      ["One app for your complete routine", "Food diary, water, steps, workouts, weight, focus timer, and private room chat all live in one place. No juggling multiple disjointed apps."],
-      ["Private by default", "Calories, meals and weight numbers stay private until you explicitly choose to share them, and you can see exactly what your partner sees."],
-    ])}
+    ["Companionship, not competition", "Everyone is measured against their own goal. A 1,600 kcal cut and a 3,100 kcal bulk can share the same screen and both feel supported."],
+    ["One app for your complete routine", "Food diary, water, steps, workouts, weight, focus timer, and private room chat all live in one place. No juggling multiple disjointed apps."],
+    ["Private by default", "Calories, meals and weight numbers stay private until you explicitly choose to share them, and you can see exactly what your partner sees."],
+  ])}
   </div>
 </section>
 
@@ -630,10 +654,10 @@ pages["index.html"] = layout({
           <div class="plan-name">Pro Plan</div>
           <div class="plan-position">Host unlimited squads, generate your AI avatar &amp; personal coaching</div>
           <div class="plan-price-wrap">
-            <span class="plan-price" id="price-pro">&#8377;2,499</span>
+            <span class="plan-price" id="price-pro">&#8377;999</span>
             <span class="plan-period" id="period-pro">/ year</span>
           </div>
-          <div class="plan-equiv" id="equiv-pro">&#8377;208 / month &bull; Best Value (Save ~58%)</div>
+          <div class="plan-equiv" id="equiv-pro">&#8377;83 / month &bull; Best Value (Save ~58%)</div>
           <div class="plan-trial-badge">All taxes included — no extra surcharges</div>
         </div>
         <ul class="plan-features">
@@ -662,7 +686,7 @@ pages["index.html"] = layout({
     <div class="section-head center"><h2>Questions, answered</h2></div>
     <div class="faq">
       <details><summary>Is CaliPartner free to use?</summary><p>Yes. Downloading and using CaliPartner for solo tracking (food diary, water, steps, workout logs, weight trends, and habit streaks) is completely free forever. You also get 1 free hosted room for you and an accountability partner (up to 2 people) at zero cost.</p></details>
-      <details><summary>Are taxes included in Pro pricing?</summary><p>Yes! All prices (&#8377;2,499 for 1 year, &#8377;1,599 for 6 months, &#8377;899 for 3 months / $49.99, $32.99, $18.99) are fully tax-inclusive. We bear the applicable taxes, so you pay strictly the listed price with zero checkout surcharges.</p></details>
+      <details><summary>Are taxes included in Pro pricing?</summary><p>Yes! All prices (&#8377;999 for 1 year, &#8377;699 for 6 months, &#8377;449 for 3 months in India / $49.99, $32.99, $18.99 internationally) are fully tax-inclusive. We bear the applicable taxes, so you pay strictly the listed price with zero checkout surcharges.</p></details>
       <details><summary>Why does Pro not have a free trial?</summary><p>CaliPartner Pro provides immediate high-compute GPU features like your custom AI body avatar generation, vision food scans, and continuous Claude Haiku coaching. Because these incur real immediate compute costs, Pro is billed immediately upon confirmation with a 7-day web refund window for accidental charges.</p></details>
       <details><summary>Do both of us need to pay for a room?</summary><p>No! CaliPartner uses a <strong>Host Pays</strong> model. The room creator's Pro tier covers the entire room. If you subscribe to Pro, all your invited partners or friends join and participate completely free with unlimited members.</p></details>
       <details><summary>What happens if a room host cancels or their plan lapses?</summary><p>The room enters a protected <strong>30-day grace period</strong>. Streaks, routines, workouts, and chat history are never lost. Any room member can sponsor the room by upgrading their own plan to reactivate it immediately.</p></details>
@@ -866,10 +890,10 @@ pages["pricing.html"] = layout({
         <div class="plan-name">Pro Plan</div>
         <div class="plan-position">Host unlimited squads, generate your AI avatar &amp; personal coaching</div>
         <div class="plan-price-wrap">
-          <span class="plan-price" id="price-pro">&#8377;2,499</span>
+          <span class="plan-price" id="price-pro">&#8377;999</span>
           <span class="plan-period" id="period-pro">/ year</span>
         </div>
-        <div class="plan-equiv" id="equiv-pro">&#8377;208 / month &bull; Best Value (Save ~58%)</div>
+        <div class="plan-equiv" id="equiv-pro">&#8377;83 / month &bull; Best Value (Save ~58%)</div>
         <div class="plan-trial-badge">All taxes included — no extra surcharges</div>
       </div>
       <ul class="plan-features">
@@ -1123,7 +1147,7 @@ pages["pricing.html"] = layout({
   <div class="section-head"><h2>Key Billing &amp; Architectural Rules</h2></div>
   ${rows([
     ["Room Sponsorship Model", "The room host's Pro plan covers the entire room. Invited friends, gym partners, or coaching clients join and participate 100% free with unlimited members. If a host lapses, the room enters a 30-day protected grace state where any member can upgrade to sponsor it."],
-    ["All Taxes Inclusive", "All CaliPartner Pro prices (&#8377;2,499 for 1 year, &#8377;1,599 for 6 months, &#8377;899 for 3 months / $49.99, $32.99, $18.99) are 100% tax-inclusive. We bear the applicable taxes, so you pay strictly the listed price with zero checkout surcharges."],
+    ["All Taxes Inclusive", "All CaliPartner Pro prices (&#8377;999 for 1 year, &#8377;699 for 6 months, &#8377;449 for 3 months in India / $49.99, $32.99, $18.99 internationally) are 100% tax-inclusive. We bear the applicable taxes, so you pay strictly the listed price with zero checkout surcharges."],
     ["Pro Immediate Billing & 7-Day Web Window", "Pro features immediate high-compute GPU usage (AI body avatar generation, vision food scans, continuous Claude Haiku coaching). Subscriptions are billed immediately upon confirmation, with a 7-day refund window for web purchases."],
     ["Flexible Monthly AI Pools", "Quotas for AI Coach chats and AI meal scans are pooled monthly rather than expiring every 24 hours. Use them flexibly during weekend meal preps or heavy training days without daily blockers."],
   ])}
@@ -1561,35 +1585,35 @@ const today = new Date().toISOString().split("T")[0];
 const sitemapEntries = Object.keys(pages)
   .filter((f) => f !== "404.html")
   .map((f) => {
-  const loc = `${SITE.domain}/${f === "index.html" ? "" : f}`;
-  let priority = "0.5";
-  let changefreq = "monthly";
+    const loc = `${SITE.domain}/${f === "index.html" ? "" : f}`;
+    let priority = "0.5";
+    let changefreq = "monthly";
 
-  if (f === "index.html") {
-    priority = "1.0";
-    changefreq = "daily";
-  } else if (
-    f === "features.html" ||
-    f === "pricing.html" ||
-    f === "calorie-tracker.html" ||
-    f === "fitness-with-friends.html" ||
-    f === "couple-fitness-tracker.html"
-  ) {
-    priority = "0.9";
-    changefreq = "daily";
-  } else if (f === "blog.html") {
-    priority = "0.8";
-    changefreq = "daily";
-  } else if (f.startsWith("blog-")) {
-    priority = "0.8";
-    changefreq = "weekly";
-  } else if (f === "about.html" || f === "contact.html") {
-    priority = "0.7";
-    changefreq = "monthly";
-  }
+    if (f === "index.html") {
+      priority = "1.0";
+      changefreq = "daily";
+    } else if (
+      f === "features.html" ||
+      f === "pricing.html" ||
+      f === "calorie-tracker.html" ||
+      f === "fitness-with-friends.html" ||
+      f === "couple-fitness-tracker.html"
+    ) {
+      priority = "0.9";
+      changefreq = "daily";
+    } else if (f === "blog.html") {
+      priority = "0.8";
+      changefreq = "daily";
+    } else if (f.startsWith("blog-")) {
+      priority = "0.8";
+      changefreq = "weekly";
+    } else if (f === "about.html" || f === "contact.html") {
+      priority = "0.7";
+      changefreq = "monthly";
+    }
 
-  return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
-}).join("\n");
+    return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;
+  }).join("\n");
 
 fs.writeFileSync(
   path.join(__dirname, "sitemap.xml"),

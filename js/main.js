@@ -82,9 +82,9 @@ document.addEventListener("DOMContentLoaded", () => {
       symbol: "₹",
       free: { price: "₹0", period: "forever", equiv: "Free forever for solo & pairs" },
       pro: {
-        quarterly: { price: "₹899", period: "/ 3 months", equiv: "₹299 / month • Taxes inclusive" },
-        semiannual: { price: "₹1,599", period: "/ 6 months", equiv: "₹266 / month • Save ~40% (Taxes incl.)" },
-        annual: { price: "₹2,499", period: "/ year", equiv: "₹208 / month • Best Value (Save ~58%)" }
+        quarterly: { price: "₹449", period: "/ 3 months", equiv: "₹150 / month • Taxes inclusive" },
+        semiannual: { price: "₹699", period: "/ 6 months", equiv: "₹117 / month • Save ~40% (Taxes incl.)" },
+        annual: { price: "₹999", period: "/ year", equiv: "₹83 / month • Best Value (Save ~58%)" }
       }
     },
     USD: {
@@ -202,8 +202,8 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     detectForeign().then((country) => {
-      // Only switch to USD if explicitly confirmed NOT in India
-      if (country && country !== "IN") {
+      // Switch to USD if GeoIP confirms non-India, OR if GeoIP is blocked and device offset is not IST (-330)
+      if ((country && country !== "IN") || (!country && new Date().getTimezoneOffset() !== -330)) {
         currentCurrency = "USD";
         updatePricingDisplay();
       }
