@@ -1560,8 +1560,7 @@ const cfHeaders = `/*
 `;
 fs.writeFileSync(path.join(__dirname, "_headers"), cfHeaders);
 
-const cfRedirects = `https://calipartner.site/* https://www.calipartner.site/:splat 301
-/support /contact.html 301
+const cfRedirects = `/support /contact.html 301
 /download / 302
 /launch ${SITE.appUrl}/launch 302
 /auth/* ${SITE.appUrl}/auth/:splat 302
